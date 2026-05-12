@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumen Market — Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="logo">Lumen Market</a>
+      <nav class="nav" aria-label="Main">
+        <a href="#shop">Shop</a>
+        <a href="#manage">Manage</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button type="button" class="cart-toggle" id="cartToggle" aria-expanded="false" aria-controls="cartPanel">
+        <span class="cart-toggle__label">Cart</span>
+        <span class="cart-toggle__count" id="cartBadge" hidden>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__content">
+        <p class="hero__eyebrow">Curated essentials</p>
+        <h1 id="hero-title">Thoughtful goods for everyday life</h1>
+        <p class="hero__lede">Quality pieces, fair prices, and a cart that remembers you between visits.</p>
+        <a class="btn btn--primary" href="#shop">Browse collection</a>
+      </div>
+      <div class="hero__visual" role="presentation"></div>
+    </section>
+
+    <section class="shop" id="shop" aria-labelledby="shop-title">
+      <div class="shop__head">
+        <h2 id="shop-title">Shop</h2>
+        <div class="filters" id="categoryFilters" role="group" aria-label="Filter by category"></div>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+      <p class="empty-state" id="emptyProducts" hidden>No products in this category.</p>
+    </section>
+
+    <section class="admin" id="manage" aria-labelledby="manage-title">
+      <div class="admin__head">
+        <div>
+          <h2 id="manage-title">Manage products</h2>
+          <p class="admin__hint">Catalog is saved in this browser only (<code>localStorage</code>)—no database or server.</p>
+        </div>
+        <button type="button" class="btn btn--ghost" id="restoreDefaults">Restore sample catalog</button>
+      </div>
+
+      <div class="admin__grid">
+        <form class="admin-form" id="productForm">
+          <h3 class="admin-form__title" id="formHeading">Add product</h3>
+          <input type="hidden" id="formProductId" value="" />
+
+          <label class="field">
+            <span class="field__label">Name</span>
+            <input class="field__input" id="fieldName" name="name" type="text" required maxlength="120" autocomplete="off" />
+          </label>
+
+          <label class="field">
+            <span class="field__label">Category</span>
+            <input class="field__input" id="fieldCategory" name="category" type="text" required maxlength="40" placeholder="e.g. home, kitchen" autocomplete="off" />
+          </label>
+
+          <label class="field">
+            <span class="field__label">Price (USD)</span>
+            <input class="field__input" id="fieldPrice" name="price" type="number" inputmode="decimal" min="0" step="0.01" required />
+          </label>
+
+          <label class="field">
+            <span class="field__label">Description</span>
+            <textarea class="field__input field__input--textarea" id="fieldDescription" name="description" rows="3" maxlength="500" required></textarea>
+          </label>
+
+          <label class="field">
+            <span class="field__label">Image URL</span>
+            <input class="field__input" id="fieldImage" name="image" type="text" required placeholder="https://…" />
+          </label>
+
+          <div class="admin-form__actions">
+            <button type="submit" class="btn btn--primary" id="formSubmit">Save product</button>
+            <button type="button" class="btn btn--ghost" id="formClear">Clear</button>
+          </div>
+        </form>
+
+        <div class="admin-list">
+          <h3 class="admin-list__title">Catalog</h3>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th scope="col">Item</th>
+                  <th scope="col">Category</th>
+                  <th scope="col">Price</th>
+                  <th scope="col"><span class="visually-hidden">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody id="adminTableBody"></tbody>
+            </table>
+          </div>
+          <p class="admin-empty" id="adminEmpty" hidden>No products yet. Add one or restore the sample catalog.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="about__inner">
+        <h2 id="about-title">About Lumen</h2>
+        <p>We source durable, design-forward items you will actually use. This demo storefront runs entirely in the browser—no checkout server—so you can fork it and wire up payments when you are ready.</p>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <p><a href="mailto:hello@lumenmarket.example">hello@lumenmarket.example</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> Lumen Market. Demo storefront.</p>
+  </footer>
+
+  <div class="cart-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="cart-panel" id="cartPanel" aria-label="Shopping cart" hidden>
+    <div class="cart-panel__head">
+      <h2>Your cart</h2>
+      <button type="button" class="icon-btn" id="cartClose" aria-label="Close cart">×</button>
+    </div>
+    <div class="cart-panel__body" id="cartBody"></div>
+    <div class="cart-panel__foot">
+      <div class="cart-total">
+        <span>Subtotal</span>
+        <strong id="cartSubtotal">$0.00</strong>
+      </div>
+      <button type="button" class="btn btn--primary btn--block" id="checkoutBtn">Checkout (demo)</button>
+      <p class="cart-note">Checkout is simulated—no payment is processed.</p>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
